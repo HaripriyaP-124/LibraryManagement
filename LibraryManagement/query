@@ -1,0 +1,17 @@
+Create table Author_Tbl(
+Author_code Number(5) Primary Key,
+Author_name Varchar2(20) Not null'
+Contact_no Number(10));
+Insert into Author_Tbl(Author_code,Author_name,Contact_no) Values(1,'RobinSharma',8800799224);
+Insert into Author_Tbl(Author_code,Author_name,Contact_no) Values(2,'R.K Narayan',9971935000);
+Insert into Author_Tbl(Author_code,Author_name,Contact_no) Values(3,'Paulo Coelho',1234567890);
+
+Create table Book_Tbl(
+ISBN Varchar2(10) Primary Key,
+Book_title Varchar2(20) Not null,
+Book_type Char(1) CHECK(Book_type IN('g','t'))
+Author_code Number(5) Not null,
+Book_cost Number(8,2) Not null)
+Constraint fk_author
+FOREIGN KEY(Author_code)
+Reference Author_Tbl(Author_code));
